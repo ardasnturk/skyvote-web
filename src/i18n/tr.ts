@@ -190,7 +190,7 @@ export const tr: Dictionary = {
       {
         title: "3. Hava servisleri",
         paragraphs: [
-          "Open-Meteo (https://open-meteo.com/): uygulama, yuvarlanmış koordinatlar için birkaç hava modelinin tahminini, deniz ve hava kalitesi verisini ister. Apple Haritalar araması sonuç vermezse, yazdığınız şehir adı yedek olarak Open-Meteo konum arama servisine gönderilir. Open-Meteo'nun gizlilik politikası geçerlidir: https://open-meteo.com/en/terms",
+          "Open-Meteo (https://open-meteo.com/): uygulama, yuvarlanmış koordinatlar için birkaç hava modelinin tahminini, deniz ve hava kalitesi verisini ister. Şehir aradığınızda, farklı bölgelerdeki aynı adlı yerleri listeleyebilmek için yazdığınız ad Open-Meteo konum arama servisine de gönderilir. Ana ekran widget'ları da gösterdikleri yerin yuvarlanmış koordinatları için aynı tahminleri arka planda Open-Meteo'dan ister. Open-Meteo'nun gizlilik politikası geçerlidir: https://open-meteo.com/en/terms",
           "Apple WeatherKit: uygulama, yuvarlanmış koordinatlar için resmî hava uyarılarını ve mevcutsa önümüzdeki bir saatin dakikalık yağmurunu ister. Apple'ın gizlilik politikası geçerlidir: https://www.apple.com/legal/privacy/",
           "Apple Haritalar (MapKit): şehir aradığınızda, yazdığınız metin eşleşen yerleri bulmak için Apple'a gönderilir; mevcut konumunuzun yer adını bulmak için de yuvarlanmış koordinatları Apple'a gönderilir. Apple'ın gizlilik politikası geçerlidir: https://www.apple.com/legal/privacy/",
           "Bu istekler doğrudan cihazınızdan yapılır. Her internet isteği gibi, yanıtlayan servise cihazınızın IP adresini gösterir. İsteklerle birlikte hesap, kimlik ya da başka kişisel veri gönderilmez.",
