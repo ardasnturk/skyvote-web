@@ -190,8 +190,9 @@ export const en: Dictionary = {
       {
         title: "3. Weather services",
         paragraphs: [
-          "Open-Meteo (https://open-meteo.com/): the app requests forecasts from several weather models, marine and air quality data for the rounded coordinates. When you search for a city, the text you type is sent to the Open-Meteo geocoding service to find matching places. Open-Meteo's privacy policy applies: https://open-meteo.com/en/terms",
+          "Open-Meteo (https://open-meteo.com/): the app requests forecasts from several weather models, marine and air quality data for the rounded coordinates. If Apple Maps search finds nothing, the city name you typed is sent to the Open-Meteo geocoding service as a fallback. Open-Meteo's privacy policy applies: https://open-meteo.com/en/terms",
           "Apple WeatherKit: the app requests official weather alerts and, where available, minute-by-minute rain for the next hour for the rounded coordinates. Apple's privacy policy applies: https://www.apple.com/legal/privacy/",
+          "Apple Maps (MapKit): when you search for a city, the text you type is sent to Apple to find matching places, and the rounded coordinates of your current location are sent to Apple to look up its place name. Apple's privacy policy applies: https://www.apple.com/legal/privacy/",
           "These requests are made directly from your device. Like any internet request, they reveal your device's IP address to the service that answers them. No account, identifier or other personal data is sent with them.",
         ],
       },
