@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* Colours follow the app: a blue day sky that deepens into a navy night, white text, dark glass cards.
+   System font first so Apple devices get SF Pro. The site is always on the sky, so it has no light/dark switch. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Noto Sans", sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", "Nunito", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-sky-top: #2f6fe0;
+  --color-sky-mid: #4f8de8;
+  --color-sky-low: #7fb0f0;
+  --color-navy: #0b1a3a;
+  --color-night: #070f26;
+  --color-glass: #16306b;
+  --color-rain: #6cb6ff;
+  --color-gust: #7ee8d6;
+  --color-sun: #ffc23d;
+  --shadow-glass: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 20px 40px -20px rgba(3, 10, 30, 0.55);
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+  background: var(--color-night);
+}
+
+body {
+  @apply text-white antialiased;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  /* Day at the top of the page, night at the bottom. */
+  background: linear-gradient(180deg, #2b66d9 0%, #4a88e6 14%, #3a6fcf 30%, #1d3f8f 48%, #0f2458 66%, #0a1838 82%, #070f26 100%);
+  min-height: 100vh;
+}
+
+.num {
+  font-family: var(--font-rounded);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark glass card, like the app's cards. */
+.glass {
+  background: rgba(14, 33, 82, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+:focus-visible {
+  @apply rounded-md outline-2 outline-offset-2 outline-white;
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Clouds drifting across the hero. */
+@keyframes drift {
+  from {
+    transform: translate3d(-10%, 0, 0);
+  }
+  to {
+    transform: translate3d(10%, 0, 0);
+  }
+}
+.drift {
+  animation: drift var(--duration, 40s) ease-in-out infinite alternate;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-in {
+  animation: hero-in 0.9s var(--ease-out-soft) both;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.bar-grow {
+  transform-origin: bottom;
+  animation: grow 0.9s var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(var(--scroll, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
