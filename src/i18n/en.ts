@@ -46,7 +46,7 @@ export const en: Dictionary = {
     features: {
       eyebrow: "What you get",
       title: "Everything you check, nothing you don't",
-      subtitle: "The numbers a sailor, cyclist or gardener looks for, without the cluttered map.",
+      subtitle: "The numbers a sailor, cyclist or gardener looks for, plus clean weather maps.",
       items: [
         {
           title: "Rain in millimetres, every hour",

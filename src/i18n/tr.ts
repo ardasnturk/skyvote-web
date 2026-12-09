@@ -46,7 +46,7 @@ export const tr: Dictionary = {
     features: {
       eyebrow: "Neler var",
       title: "Baktığınız her şey, fazlası değil",
-      subtitle: "Denizcinin, bisikletçinin ya da bahçıvanın aradığı sayılar; karmaşık harita olmadan.",
+      subtitle: "Denizcinin, bisikletçinin ya da bahçıvanın aradığı sayılar, bir de sade hava haritaları.",
       items: [
         {
           title: "Her saat, milimetre cinsinden yağmur",
